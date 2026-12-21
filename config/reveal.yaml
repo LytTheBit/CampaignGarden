@@ -1,0 +1,40 @@
+# Panel "Rivelazioni" (/admin/rivelazioni, Master only): the DM taps a card and the Telegram bot
+# sends that picture (plus name / link) to the players' group.
+#
+# Each category lists the page types (the `Template` property) shown under it.
+# `icon` is a Tabler icon name (https://tabler.io/icons); it is collected by scripts/build-icons.mjs,
+# so after adding a new one restart `npm run dev`.
+# Pages whose visibility is "players" (real people, rulebooks) are never listed.
+categories:
+  - id: png
+    label: PNG
+    icon: user
+    templates: [NPC, NPC-Araldo]
+  - id: oggetti
+    label: Oggetti
+    icon: diamond
+    templates: [Oggetti]
+  - id: luoghi
+    label: Luoghi
+    icon: map-pin
+    templates: [Posto, Geografia, Nazione]
+  - id: creature
+    label: Creature
+    icon: paw
+    templates: [Voce bestiario, Specie Senziente]
+  - id: fazioni
+    label: Fazioni
+    icon: shield
+    templates: [Famiglia, Organizzazione, Religione]
+  - id: dei
+    label: Divinità
+    icon: crown
+    templates: [Dio]
+  - id: documenti
+    label: Documenti
+    icon: mail
+    templates: [Lettere, Documento, Sogno]
+
+# Campaign filter: a page "appears in" a campaign when its own `Campagna` / `Campagne` property points to it,
+# or when a page of these types that belongs to that campaign (same property) links to it.
+campaignSources: [Sessione - riassunto, Sessione - trascrizione, Quest]

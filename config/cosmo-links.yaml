@@ -1,0 +1,22 @@
+# Which wiki page each body of the interactive Cosmo opens.
+# A value is a page path (as in the vault) or just a page title. If the page does not exist,
+# or the visitor may not see it, the body simply has no link.
+bodies:
+  Harret: Mondo/Harret/(Pianeta di Harret)
+  Luna: Mondo/Astri/Luna
+  Sole: Mondo/Astri/Sole
+  Gelior: Mondo/Erranti/Gelior/(Pianeta di Gelior)
+  Ignar: Mondo/Erranti/Ignar/(Pianeta di Ignar)
+  Luma: Mondo/Erranti/Luma/(Pianeta di Luma)
+  Noctharì: Mondo/Erranti/Nocthar/(Pianeta di Nocthar)
+  Sylvara: Mondo/Erranti/Sylvara/(Pianeta di Sylvara)
+  Venthar: Mondo/Erranti/Venthar/(Pianeta di Venthar)
+
+# Constellations that have a god: number of the constellation (= month, 1-12) -> page.
+gods:
+  2: Dea del acqua
+  5: Dio della conoscenza
+  6: Dio del sole
+  7: Dio della tempesta
+  11: Dio dei morti
+  12: Dea della luna

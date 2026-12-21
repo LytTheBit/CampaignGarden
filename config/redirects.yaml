@@ -1,0 +1,4 @@
+# Old addresses that lead to the new ones (lower-case, without the leading slash).
+# A page that is not found is looked up here before showing the "page not found" message.
+# Example:  "old/address": "new/address"
+redirects: {}

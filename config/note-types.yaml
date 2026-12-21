@@ -1,0 +1,340 @@
+# Page types, keyed by the `Template` (or `Tipo`, same thing) property ("[[PG]]" -> PG).
+# They drive three things: the automatic infobox, the typed form in the web editor,
+# and `lista` blocks. Notes with a hand-written infobox keep it.
+#
+# A field is "Name" (plain text) or "Name: type" or "Name: { type, label, readonly, masterOnly }".
+#   types: text | number | date | gdate | gday | bool | link | links | image
+#   gdate = date of the in-game calendar (13/11/1227), gday = day of the year without the year (13/11)
+#   readonly   -> only the master can change it from the web
+#   masterOnly -> never sent to players or guests (secrets); only the master sees and edits it
+# `extends: Other` inherits the fields of another type (and its icon, if it has none).
+# `icon` is a Tabler icon name (https://tabler.io/icons), shown next to the page title.
+# Folder icons and where icons appear are set in config/icons.yaml.
+# Date values may be written 2026-11-15 (recommended, Obsidian's "Date" type) or 15/11/2026.
+types:
+  PG:
+    label: Personaggio giocante
+    icon: user-star
+    fields:
+      - Immagine: image
+      - Nome
+      - Cognome: link
+      - Sesso
+      - Specie: link
+      - Anno di nascita: number
+      - Anno di morte: number   # empty = alive
+      - Compleanno: gday
+      - Fede: link
+      - Capelli
+      - Carnagione
+      - Cibo preferito
+      - Affiliazioni: links
+      - Giocatore: { type: link, readonly: true }
+      - Campagna: links
+
+  NPC:
+    label: Personaggio non giocante
+    icon: user
+    fields:
+      - Immagine: image
+      - Nome
+      - Cognome: link
+      - Sesso
+      - Specie: link
+      - Anno di nascita: number
+      - Anno di morte: number   # empty = alive
+      - Fede: link
+      - Affiliazioni: links
+      - Campagne: links
+
+  NPC-Araldo:
+    label: Araldo
+    icon: feather
+    extends: NPC
+    fields:
+      - Titolo
+      - Dominio Araldico
+
+  Persona Reale:
+    label: Persona reale
+    icon: dice-5
+    fields:
+      - Immagine: image
+      - Sesso
+      - Nascita: date
+
+  Campagna:
+    label: Campagna
+    icon: book-2
+    fields:
+      - Immagine: image
+      - Sistema
+      - Generi: links
+      - Data di inizio: date
+      - Data di fine: date
+      - Players: links
+      - PG: links
+
+  Sessione - riassunto:
+    label: Sessione (riassunto)
+    icon: notebook
+    fields:
+      - Immagine: image
+      - Campagna: link
+      - Sessione numero: number
+      - Data sessione: date
+      - Data di inizio: gdate   # in-game date (the real-world one is "Data sessione")
+      - Data di fine: gdate
+      - Players: links
+      - PG: links
+
+  Sessione - trascrizione:
+    label: Sessione (trascrizione)
+    icon: file-text
+    fields:
+      - Immagine: image
+      - Campagna: link
+      - Sessione numero: number
+      - Data sessione: date
+      - Players: links
+      - PG: links
+
+  Evento:
+    label: Evento o festa
+    icon: calendar-event
+    # Everything that appears in the calendar. In-game dates (year optional for yearly events):
+    #   - "Data di inizio" and, if it lasts more days, "Data di fine"
+    #   - "Ricorrente" ticked: it repeats every year (a feast); the year is ignored
+    fields:
+      - Immagine: image
+      - Data di inizio: gdate
+      - Data di fine: gdate
+      - Ricorrente: bool
+      - Divinità: link
+      - Culti: links
+
+  Mese:
+    label: Mese
+    icon: calendar-month
+    fields:
+      - Immagine: image
+      - Numero: number
+      - Stagione: link
+      - Divinità: link
+      - Giorni: number
+
+  Giorno:
+    label: Giorno della seimana
+    icon: calendar-week
+    fields:
+      - Immagine: image
+      - Numero: number
+      - Pianeta: link
+      - Elemento
+
+  Quest:
+    label: Quest
+    icon: flag-3
+    fields:
+      - Immagine: image
+      - Campagna: link
+      - Mandante: link
+      - Completata: bool
+
+  Lettere:
+    label: Lettera
+    icon: mail
+    fields:
+      - Immagine: image
+      - Campagna: link
+      - Sessione: link
+      - Mittente: links
+      - Ricevente: links
+
+  Sogno:
+    label: Sogno
+    icon: moon-stars
+    fields:
+      - Immagine: image
+      - Campagna: link
+      - Sessione: link
+      - Sognatore: link
+
+  Documento:
+    label: Documento
+    icon: file-description
+    fields:
+      - Immagine: image
+      - Campagna: link
+      - Sessione: link
+      - Fonte: links
+
+  Dio:
+    label: Divinità
+    icon: star
+    fields:
+      - Immagine: image
+      - Nome
+      - Sesso
+      - Numero: number
+      - Stagione
+      - Mese
+      - Costellazione
+      - Dominio: links
+      - Culti: links
+
+  Voce bestiario:
+    label: Creatura
+    icon: paw
+    fields:
+      - Immagine: image
+      - Nome
+      - Tipo di creatura
+      - Taglia
+      - Pericolosità
+      - Allineamento
+      - Habitat: links
+      - Campagne: links
+
+  Specie Senziente:
+    label: Specie senziente
+    icon: users-group
+    fields:
+      - Immagine: image
+      - Stirpe
+      - Taglia
+      - Longevità
+
+  Oggetti:
+    label: Oggetto
+    icon: diamond
+    fields:
+      - Immagine: image
+      - Tipo di Oggetto
+      - Rarità
+      - Unico: bool
+      - Possessori: links
+      - Campagne: links
+
+  Famiglia:
+    label: Famiglia
+    icon: crown
+    fields:
+      - Immagine: image
+      - Capo: link
+      - Sede Principale: link
+      - Data di fondazione
+      - Motto
+      - Regno: link
+      - Rango nobiliare
+
+  Organizzazione:
+    label: Organizzazione
+    icon: shield
+    fields:
+      - Immagine: image
+      - Tipo di Organizzazione
+      - Capo: link
+      - Sede Principale: link
+      - Data di fondazione
+      - Motto
+
+  Religione:
+    label: Religione o culto
+    icon: building-church
+    fields:
+      - Immagine: image
+      - Capo: link
+      - Sede Principale: link
+      - Data di fondazione
+      - Motto
+      - Divinità: links
+      - Simbolo
+
+  Nazione:
+    label: Nazione
+    icon: building-castle
+    fields:
+      - Immagine: image
+      - Stato
+      - Tipo
+      - Anno di fondazione
+      - Leader: link
+      - Fede: link
+      - SpecieTipiche: links
+      - Affiliazioni: links
+      - Campagne: links
+
+  Posto:
+    label: Luogo
+    icon: map-pin
+    fields:
+      - Immagine: image
+      - Tipo
+      - Regione: link
+      - Affiliazione: link
+      - Fede: link
+
+  Geografia:
+    label: Geografia
+    icon: mountain
+    fields:
+      - Immagine: image
+      - Tipo
+      - Regione: link
+
+  Corpo Celeste:
+    label: Corpo celeste
+    icon: planet
+    fields:
+      - Immagine: image
+      - Tipo
+      - Cielo
+      - Elemento
+
+  Info:
+    label: Informazione
+    icon: info-circle
+    fields:
+      - Immagine: image
+      - Argomento
+
+  Lore:
+    label: Lore
+    icon: book
+    fields:
+      - Immagine: image
+
+  Manuale:
+    label: Manuale
+    icon: books
+    fields:
+      - Immagine: image
+      - Sistema
+      - Lingua
+
+  # Folder index pages, the "(Folder name)" notes. They carry a hand-written infobox.
+  Indice:
+    label: Indice di cartella
+    icon: folder
+    fields:
+      - Immagine: image
+
+  Cibo:
+    label: Cibo
+    icon: tools-kitchen-2
+    fields:
+      - Immagine: image
+      - Tipo               # piatto / dolce / bevanda
+      - Provenienza: link
+      - Ingredienti
+
+  Pianta:
+    label: Pianta
+    icon: plant-2
+    fields:
+      - Immagine: image
+      - Tipo               # albero / arbusto / fungo / muschio / erba / fiore
+      - Habitat: links
+      - Pericolosità
+      - Usi

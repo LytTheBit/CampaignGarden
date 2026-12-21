@@ -1,0 +1,17 @@
+node_modules
+.next
+out
+.env
+.env.local
+*.tsbuildinfo
+next-env.d.ts
+.sync-cache.json
+
+# IDE and Windows folder decorations
+.idea/
+desktop.ini
+.foldermania*
+
+# Local output of npm run pull:edits
+pull-backup/
+pull-conflicts/

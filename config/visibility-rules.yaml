@@ -1,0 +1,16 @@
+# Who sees a page that has NO explicit `visibility:` in its frontmatter.
+# An explicit `visibility:` on the page always wins. Then, in order: template, folder, default.
+#   public  = everyone, including guests
+#   players = players and the master only (use it for pages about real people)
+#   dm      = the master only
+default: public
+
+# By the page's Template property (name inside [[ ]], without the folder).
+templates:
+  "Persona Reale": players
+
+# By folder (prefix, relative to the vault root). The longest matching prefix wins.
+folders:
+  "Giocatori/": players
+  # Rulebooks are not mine to publish: only players and the master read them.
+  "Regolamento/": players

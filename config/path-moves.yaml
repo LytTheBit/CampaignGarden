@@ -1,0 +1,4 @@
+# Pages moved or merged in the vault: old note path -> new note path (without ".md").
+# `npm run move:note-data` uses this list to carry comments, owners and edit proposals over.
+# Example:  "Folder/Old name": "Folder/New name"
+moves: {}

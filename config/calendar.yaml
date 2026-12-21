@@ -1,0 +1,7 @@
+# In-game calendar settings. The calendar itself (12 months x 30 days, 6-day weeks, 6 seasons)
+# lives in src/lib/calendar/harret.ts.
+#
+# today: the in-game date the table is at right now (the calendar highlights it and opens on its
+# month). Format DD/MM/YYYY (year counted from the fall of the Empire, i.e. "D.I."). Change it
+# whenever the story moves on.
+today: "01/12/1227"
